@@ -17,13 +17,16 @@ jobs:
           distribution: 'temurin'
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.2'
       - name: Build Debug APK
         run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          if [ -d "DooduzyApp" ]; then cd DooduzyApp; fi
+          gradle assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: dudeoji-app-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
-        
+          path: "**/app/build/outputs/apk/debug/app-debug.apk"
